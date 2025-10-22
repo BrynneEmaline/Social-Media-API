@@ -3,20 +3,21 @@ package com.team_2.social_media_api.services.impl;
 import com.team_2.social_media_api.dtos.ContextDto;
 import com.team_2.social_media_api.dtos.CredentialsDto;
 import com.team_2.social_media_api.dtos.TweetResponseDto;
+import com.team_2.social_media_api.services.TweetService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class TweetServiceImpl {
+public class TweetServiceImpl implements TweetService {
 
-    TweetResponseDto repostTweet(Long id, CredentialsDto credentialsDto) {
+    public TweetResponseDto repostTweet(Long id, CredentialsDto credentialsDto) {
         return null;
     }
 
-    TweetResponseDto deleteTweet(Long id, CredentialsDto credentialsDto) {
+    public TweetResponseDto deleteTweet(Long id, CredentialsDto credentialsDto) {
         return null;
     }
 
-    ContextDto getTweetContext(Long id) {
+    public ContextDto getTweetContext(Long id) {
         return null;
     }
 

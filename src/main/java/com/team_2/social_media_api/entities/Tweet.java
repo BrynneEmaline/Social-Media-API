@@ -21,7 +21,6 @@ public class Tweet {
     @GeneratedValue
     private Long id;
 
-    @Column(nullable = false)
     @ManyToOne
     @JoinColumn(name = "author_id")
     private User author;
