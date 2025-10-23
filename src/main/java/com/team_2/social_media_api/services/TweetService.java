@@ -38,13 +38,8 @@ public interface TweetService {
 
 
     List<TweetResponseDto> getAllTweets();
-    TweetResponseDto createTweet(TweetRequestDto tweetRequestDto);
     TweetResponseDto getTweetById(Long id);
-    TweetResponseDto deleteTweet(Long id, CredentialsDto credentialsDto);
-    void likeTweet(Long id, CredentialsDto credentialsDto);
-    TweetResponseDto replyToTweet(Long id, TweetRequestDto tweetRequestDto);
     List<UserResponseDto> getLikes(Long id);
     List<TweetResponseDto> getReplies(Long id);
-    TweetResponseDto repostTweet(Long id, CredentialsDto credentialsDto);
     ContextDto getTweetContext(Long id);
 }
