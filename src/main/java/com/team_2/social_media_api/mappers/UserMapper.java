@@ -8,6 +8,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import java.util.List;
+import java.util.Set;
 
 @Mapper(componentModel = "spring", uses = { CredentialsMapper.class, ProfileMapper.class})
 public interface UserMapper {
@@ -15,6 +16,8 @@ public interface UserMapper {
     @Mapping(target = "username", source = "credentials.username")
     UserResponseDto entityToDto(User entity);
     List<UserResponseDto> entitiesToDtos(List<User> entities);
+
+    Set<UserResponseDto> entitiesToDtos(Set<User> entities);
 
     User dtoToEntity(UserRequestDto userRequestDto);
 

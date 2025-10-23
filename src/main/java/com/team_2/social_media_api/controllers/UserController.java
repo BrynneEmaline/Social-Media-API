@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequiredArgsConstructor
@@ -45,7 +46,7 @@ public class UserController {
     }
 
     @GetMapping("/@{username}/followers")
-    public List<UserResponseDto> getFollowers(@PathVariable String username) {
+    public Set<UserResponseDto> getFollowers(@PathVariable String username) {
         return userService.getFollowers(username);
     }
 

@@ -6,8 +6,11 @@ import com.team_2.social_media_api.dtos.UserRequestDto;
 import com.team_2.social_media_api.dtos.UserResponseDto;
 
 import java.util.List;
+import java.util.Set;
 
 public interface UserService {
+
+    //create helper method to do the same thing as validate methods
 
     UserResponseDto createUser(UserRequestDto userRequestDto);
 
@@ -19,7 +22,7 @@ public interface UserService {
 
     void follow(String username, CredentialsDto credentialsDto);
 
-    List<UserResponseDto> getFollowers(String username);
+    Set<UserResponseDto> getFollowers(String username);
 
     List<TweetResponseDto> getFeed(String username);
 
