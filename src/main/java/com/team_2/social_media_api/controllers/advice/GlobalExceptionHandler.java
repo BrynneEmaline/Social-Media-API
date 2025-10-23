@@ -1,5 +1,8 @@
-package com.team_2.social_media_api.exceptions;
+package com.team_2.social_media_api.controllers.advice;
 
+import com.team_2.social_media_api.exceptions.BadRequestException;
+import com.team_2.social_media_api.exceptions.NotAuthorizedException;
+import com.team_2.social_media_api.exceptions.NotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
