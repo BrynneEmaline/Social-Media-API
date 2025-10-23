@@ -1,14 +1,17 @@
 package com.team_2.social_media_api.entities;
 
+import com.team_2.social_media_api.entities.User;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -26,7 +29,7 @@ public class Tweet {
     private User author;
 
     @CreationTimestamp
-    private Timestamp posted;
+    private LocalDateTime posted;
 
     private boolean deleted;
 
@@ -64,5 +67,4 @@ public class Tweet {
 
     @OneToMany(mappedBy = "inReplyTo")
     private List<Tweet> replies = new ArrayList<>();
-
 }

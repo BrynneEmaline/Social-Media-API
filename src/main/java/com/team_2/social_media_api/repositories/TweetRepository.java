@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface TweetRepository extends JpaRepository<Tweet,Long> {
@@ -15,4 +16,9 @@ public interface TweetRepository extends JpaRepository<Tweet,Long> {
 
     List<Tweet> findAllByAuthorInAndDeletedFalse(Collection<User> following);
 
+    Optional<Tweet> findByIdAndDeletedFalse(Long id);
+
+    List<Tweet> findAllByDeletedFalseOrderByPostedDesc();
+
+    List<Tweet> findAllByInReplyToAndDeletedFalse(Tweet tweet);
 }
