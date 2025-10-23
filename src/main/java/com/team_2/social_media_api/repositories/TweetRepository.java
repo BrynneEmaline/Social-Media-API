@@ -12,19 +12,19 @@ import java.util.Optional;
 
 @Repository
 public interface TweetRepository extends JpaRepository<Tweet, Long> {
-	  List<Tweet> findAllByAuthorOrderByPostedDesc(User author);
+	List<Tweet> findAllByAuthorOrderByPostedDesc(User author);
 
-	  List<Tweet> findAllByInReplyToOrderByPostedDesc(Tweet tweet);
+	List<Tweet> findAllByInReplyToOrderByPostedDesc(Tweet tweet);
 
-	  List<Tweet> findAllByRepostOfOrderByPostedDesc(Tweet tweet);
-  
-    List<Tweet> findAllByAuthorAndDeletedFalse(User author);
+	List<Tweet> findAllByRepostOfOrderByPostedDesc(Tweet tweet);
 
-    List<Tweet> findAllByAuthorInAndDeletedFalse(Collection<User> following);
+	List<Tweet> findAllByAuthorAndDeletedFalse(User author);
 
-    Optional<Tweet> findByIdAndDeletedFalse(Long id);
+	List<Tweet> findAllByAuthorInAndDeletedFalse(Collection<User> following);
 
-    List<Tweet> findAllByDeletedFalseOrderByPostedDesc();
+	Optional<Tweet> findByIdAndDeletedFalse(Long id);
 
-    List<Tweet> findAllByInReplyToAndDeletedFalse(Tweet tweet);
+	List<Tweet> findAllByDeletedFalseOrderByPostedDesc();
+
+	List<Tweet> findAllByInReplyToAndDeletedFalse(Tweet tweet);
 }

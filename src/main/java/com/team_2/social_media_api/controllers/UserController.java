@@ -88,11 +88,6 @@ public class UserController {
 		return userService.createUser(userRequestDto);
 	}
 
-	@PatchMapping("/@{username}")
-	public UserResponseDto updateProfile(@PathVariable String username, @RequestBody UserRequestDto userRequestDto) {
-		return userService.updateProfile(username, userRequestDto);
-	}
-
 	@DeleteMapping("/@{username}")
 	public UserResponseDto deleteUser(@PathVariable String username, @RequestBody CredentialsDto credentialsDto) {
 		return userService.deleteUser(username, credentialsDto);

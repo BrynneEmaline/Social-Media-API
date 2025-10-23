@@ -24,8 +24,6 @@ public interface UserService {
 
 	UserResponseDto updateUser(String username, CredentialsDto credentials, ProfileDto profileDto);
 
-	// create helper method to do the same thing as validate methods
-
 	UserResponseDto createUser(UserRequestDto userRequestDto);
 
 	UserResponseDto updateProfile(String username, UserRequestDto userRequestDto);

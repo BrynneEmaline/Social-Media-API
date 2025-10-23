@@ -27,25 +27,21 @@ public class TweetController {
 
     private final TweetService tweetService;
 
-    // GET /tweets
     @GetMapping
     public List<TweetResponseDto> getAllTweets() {
         return tweetService.getAllTweets();
     }
 
-    // POST /tweets
     @PostMapping
     public TweetResponseDto createTweet(@RequestBody TweetRequestDto tweetRequestDto) {
         return tweetService.createTweet(tweetRequestDto);
     }
 
-    // GET /tweets/{id}
     @GetMapping("/{id}")
     public TweetResponseDto getTweetById(@PathVariable Long id) {
         return tweetService.getTweetById(id);
     }
 
-    // DELETE /tweets/{id}
     @DeleteMapping("/{id}")
     public TweetResponseDto deleteTweet(
             @PathVariable Long id,
@@ -54,7 +50,6 @@ public class TweetController {
         return tweetService.deleteTweet(id, credentialsDto);
     }
 
-    // POST /tweets/{id}/like
     @PostMapping("/{id}/like")
     public void likeTweet(
             @PathVariable Long id,
@@ -63,7 +58,6 @@ public class TweetController {
         tweetService.likeTweet(id, credentialsDto);
     }
 
-    // POST /tweets/{id}/reply
     @PostMapping("/{id}/reply")
     public TweetResponseDto replyToTweet(
             @PathVariable Long id,
@@ -72,13 +66,11 @@ public class TweetController {
         return tweetService.replyToTweet(id, tweetRequestDto);
     }
 
-    // GET /tweets/{id}/likes
     @GetMapping("/{id}/likes")
     public List<UserResponseDto> getLikes(@PathVariable Long id) {
         return tweetService.getLikes(id);
     }
 
-    // GET /tweets/{id}/replies
     @GetMapping("/{id}/replies")
     public List<TweetResponseDto> getReplies(@PathVariable Long id) {
         return tweetService.getReplies(id);

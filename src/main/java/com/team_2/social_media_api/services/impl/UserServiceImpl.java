@@ -220,43 +220,62 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public List<UserResponseDto> getAllUsers() {
-		// TODO Auto-generated method stub
-		return null;
+		return userMapper.entitiesToDtos(userRepository.findAll());
 	}
 
 	@Override
 	public UserResponseDto createUser(CredentialsDto credentialsDto, ProfileDto profileDto) {
-		// TODO Auto-generated method stub
-		return null;
+		UserRequestDto request = new UserRequestDto();
+		request.setCredentials(credentialsDto);
+		request.setProfile(profileDto);
+		return createUser(request);
 	}
 
 	@Override
 	public UserResponseDto getUserByUsername(String username) {
-		// TODO Auto-generated method stub
-		return null;
+		return getUser(username);
 	}
 
 	@Override
 	public void followUser(CredentialsDto credentials, String usernameToFollow) {
-		// TODO Auto-generated method stub
-		
+		follow(usernameToFollow, credentials);
 	}
 
 	@Override
 	public void unfollowUser(CredentialsDto credentials, String usernameToUnfollow) {
-		// TODO Auto-generated method stub
-		
+		User user = getActiveByUsername(credentials.getUsername());
+		verifyCredentials(user, credentials);
+
+		User userToUnfollow = getActiveByUsername(usernameToUnfollow);
+
+		if (user.equals(userToUnfollow)) {
+			throw new BadRequestException("A user cannot unfollow themselves.");
+		}
+
+		if (!user.getFollowing().contains(userToUnfollow)) {
+			throw new BadRequestException("You do not follow this user.");
+		}
+
+		user.getFollowing().remove(userToUnfollow);
+		userToUnfollow.getFollowers().remove(user);
+
+		userRepository.saveAndFlush(user);
+		userRepository.saveAndFlush(userToUnfollow);
 	}
 
 	@Override
 	public List<UserResponseDto> getFollowing(String username) {
-		// TODO Auto-generated method stub
-		return null;
+		User user = getActiveByUsername(username);
+		Set<User> activeFollowing = new HashSet<>(user.getFollowing());
+		activeFollowing.removeIf(User::isDeleted);
+		return new ArrayList<>(userMapper.entitiesToDtos(activeFollowing));
 	}
 
 	@Override
 	public UserResponseDto updateUser(String username, CredentialsDto credentials, ProfileDto profileDto) {
-		// TODO Auto-generated method stub
-		return null;
+		UserRequestDto request = new UserRequestDto();
+		request.setCredentials(credentials);
+		request.setProfile(profileDto);
+		return updateProfile(username, request);
 	}
 }

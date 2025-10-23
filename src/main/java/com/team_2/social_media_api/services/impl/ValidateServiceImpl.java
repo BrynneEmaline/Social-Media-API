@@ -1,27 +1,35 @@
 package com.team_2.social_media_api.services.impl;
 
+import com.team_2.social_media_api.entities.User;
+import com.team_2.social_media_api.repositories.HashtagRepository;
+import com.team_2.social_media_api.repositories.UserRepository;
 import com.team_2.social_media_api.services.ValidateService;
+
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class ValidateServiceImpl implements ValidateService {
+	private final HashtagRepository hashtagRepository;
+	private final UserRepository userRepository;
 
 	@Override
 	public boolean tagExists(String label) {
-		// TODO Auto-generated method stub
-		return false;
+		return hashtagRepository.findByLabelIgnoreCase(label) != null;
 	}
 
 	@Override
 	public boolean usernameAvailable(String username) {
-		// TODO Auto-generated method stub
-		return false;
+		User user = userRepository.findByCredentialsUsername(username);
+		return user == null || user.isDeleted();
 	}
 
 	@Override
 	public boolean usernameExists(String username) {
-		// TODO Auto-generated method stub
-		return false;
+		User user = userRepository.findByCredentialsUsername(username);
+		return user != null && !user.isDeleted();
 	}
-    
+
 }

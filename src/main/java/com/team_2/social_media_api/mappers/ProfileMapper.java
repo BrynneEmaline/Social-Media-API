@@ -1,10 +1,9 @@
 package com.team_2.social_media_api.mappers;
 
-import com.team_2.social_media_api.dtos.ProfileDto;
-import com.team_2.social_media_api.entities.Profile;
 import org.mapstruct.Mapper;
 
-import java.util.List;
+import com.team_2.social_media_api.dtos.ProfileDto;
+import com.team_2.social_media_api.entities.Profile;
 
 @Mapper(componentModel = "spring")
 public interface ProfileMapper {

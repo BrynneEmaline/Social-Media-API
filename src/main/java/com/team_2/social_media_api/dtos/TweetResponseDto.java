@@ -1,6 +1,5 @@
 package com.team_2.social_media_api.dtos;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 import lombok.Data;
