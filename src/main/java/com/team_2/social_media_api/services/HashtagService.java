@@ -13,5 +13,6 @@ public interface HashtagService {
 	List<HashtagDto> getAllHashtags();
 
 	List<TweetResponseDto> getTweetsByLabel(String label);
-
+	
+  boolean hashtagExists(String label);
 }

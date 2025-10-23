@@ -6,18 +6,13 @@ import com.team_2.social_media_api.dtos.UserRequestDto;
 import com.team_2.social_media_api.dtos.UserResponseDto;
 import com.team_2.social_media_api.services.TweetService;
 import com.team_2.social_media_api.services.UserService;
+import org.springframework.web.bind.annotation.*;
+import com.team_2.social_media_api.services.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 
 import java.util.List;
-
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import java.util.Set;
 
 @RestController
 @RequiredArgsConstructor
@@ -30,6 +25,27 @@ public class UserController {
     @GetMapping
     public List<UserResponseDto> getAllUsers() {
         return userService.getAllUsers();
+    }
+  
+    @GetMapping("/@{username}")
+    public UserResponseDto getUser(@PathVariable String username) {
+        return userService.getUser(username);
+    }
+
+    @PostMapping("/@{username}/follow")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void follow(@PathVariable String username, @RequestBody CredentialsDto credentialsDto) {
+        userService.follow(username, credentialsDto);
+    }
+
+    @GetMapping("/@{username}/followers")
+    public Set<UserResponseDto> getFollowers(@PathVariable String username) {
+        return userService.getFollowers(username);
+    }
+
+    @GetMapping("/@{username}/feed")
+    public List<TweetResponseDto> getFeed(@PathVariable String username) {
+        return userService.getFeed(username);
     }
     
     @PatchMapping("/@{username}")
@@ -60,5 +76,19 @@ public class UserController {
     @GetMapping("/@{username}/mentions")
     public List<TweetResponseDto> getUserMentions(@PathVariable("username") String username) {
         return tweetService.getUserMentions(username);
+
+    @PostMapping
+    public UserResponseDto createUser(@RequestBody UserRequestDto userRequestDto) {
+        return userService.createUser(userRequestDto);
+    }
+
+    @PatchMapping("/@{username}")
+    public UserResponseDto updateProfile(@PathVariable String username, @RequestBody UserRequestDto userRequestDto) {
+        return userService.updateProfile(username, userRequestDto);
+    }
+
+    @DeleteMapping("/@{username}")
+    public UserResponseDto deleteUser(@PathVariable String username, @RequestBody CredentialsDto credentialsDto) {
+        return userService.deleteUser(username, credentialsDto);
     }
 }
