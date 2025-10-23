@@ -1,6 +1,7 @@
 package com.team_2.social_media_api.controllers;
 
 
+import com.team_2.social_media_api.dtos.TweetResponseDto;
 import com.team_2.social_media_api.dtos.HashtagDto;
 import com.team_2.social_media_api.services.HashtagService;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,11 @@ import java.util.List;
 public class HashtagController {
 
     private final HashtagService hashtagService;
+    
+    @GetMapping("/{label}")
+    public List<TweetResponseDto> getTweetsByTag(@PathVariable String label) {
+        return hashtagService.getTweetsByLabel(label);
+    }
 
     // GET /validate/tag/exists/{label}
     @GetMapping("/exists/{label}")
