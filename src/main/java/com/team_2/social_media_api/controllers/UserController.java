@@ -1,6 +1,7 @@
 package com.team_2.social_media_api.controllers;
 
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -47,7 +48,7 @@ public class UserController {
 	}
 
 	@GetMapping("/@{username}/followers")
-	public List<UserResponseDto> getFollowers(@PathVariable String username) {
+	public Set<UserResponseDto> getFollowers(@PathVariable String username) {
 		return userService.getFollowers(username);
 	}
 

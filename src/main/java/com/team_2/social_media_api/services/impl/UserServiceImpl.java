@@ -217,4 +217,46 @@ public class UserServiceImpl implements UserService {
 
         return tweetMapper.entitiesToDtos(feed);
     }
+
+	@Override
+	public List<UserResponseDto> getAllUsers() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public UserResponseDto createUser(CredentialsDto credentialsDto, ProfileDto profileDto) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public UserResponseDto getUserByUsername(String username) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void followUser(CredentialsDto credentials, String usernameToFollow) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void unfollowUser(CredentialsDto credentials, String usernameToUnfollow) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public List<UserResponseDto> getFollowing(String username) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public UserResponseDto updateUser(String username, CredentialsDto credentials, ProfileDto profileDto) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

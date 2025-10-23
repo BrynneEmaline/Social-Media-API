@@ -235,4 +235,88 @@ public class TweetServiceImpl implements TweetService {
         }
         return replies;
     }
+
+	@Override
+	public TweetResponseDto createTweet(CredentialsDto credentials, String content) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public TweetResponseDto replyToTweet(CredentialsDto credentials, Long replyToId, String content) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public TweetResponseDto repostTweet(CredentialsDto credentials, Long repostId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ContextDto getContext(Long tweetId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void likeTweet(CredentialsDto credentials, Long tweetId) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public TweetResponseDto getTweet(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<TweetResponseDto> getUserTweets(String username) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<HashtagDto> getTweetTags(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<UserResponseDto> getTweetLikes(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<TweetResponseDto> getTweetReplies(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<TweetResponseDto> getTweetReposts(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<UserResponseDto> getTweetMentions(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<TweetResponseDto> getUserFeed(String username) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<TweetResponseDto> getUserMentions(String username) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

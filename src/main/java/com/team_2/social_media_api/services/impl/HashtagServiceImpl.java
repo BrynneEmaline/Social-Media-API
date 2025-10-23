@@ -3,6 +3,7 @@ package com.team_2.social_media_api.services.impl;
 
 import com.team_2.social_media_api.services.HashtagService;
 import com.team_2.social_media_api.dtos.HashtagDto;
+import com.team_2.social_media_api.dtos.TweetResponseDto;
 import com.team_2.social_media_api.entities.Hashtag;
 import com.team_2.social_media_api.mappers.HashtagMapper;
 import com.team_2.social_media_api.repositories.HashtagRepository;
@@ -28,4 +29,19 @@ public class HashtagServiceImpl implements HashtagService {
 		 List<Hashtag> tags = hashtagRepository.findAll();
 		 return hashtagMapper.entitiesToDtos(tags);
 	}
+	 @Override
+	 public HashtagDto getHashtag(String label) {
+		// TODO Auto-generated method stub
+		return null;
+	 }
+	 @Override
+	 public HashtagDto createHashtag(String label) {
+		// TODO Auto-generated method stub
+		return null;
+	 }
+	 @Override
+	 public List<TweetResponseDto> getTweetsByLabel(String label) {
+		// TODO Auto-generated method stub
+		return null;
+	 }
 }
