@@ -1,30 +1,36 @@
 package com.team_2.social_media_api.services;
 
+import java.util.List;
+import java.util.Set;
+
 import com.team_2.social_media_api.dtos.CredentialsDto;
+import com.team_2.social_media_api.dtos.ProfileDto;
 import com.team_2.social_media_api.dtos.TweetResponseDto;
 import com.team_2.social_media_api.dtos.UserRequestDto;
 import com.team_2.social_media_api.dtos.UserResponseDto;
 
-import java.util.List;
-import java.util.Set;
-
 public interface UserService {
+	List<UserResponseDto> getAllUsers();
 
-    //create helper method to do the same thing as validate methods
+	UserResponseDto createUser(CredentialsDto credentialsDto, ProfileDto profileDto);
 
-    UserResponseDto createUser(UserRequestDto userRequestDto);
+	UserResponseDto getUserByUsername(String username);
 
-    UserResponseDto updateProfile(String username, UserRequestDto userRequestDto);
+	void followUser(CredentialsDto credentials, String usernameToFollow);
 
-    UserResponseDto deleteUser(String username, CredentialsDto credentialsDto);
+	void unfollowUser(CredentialsDto credentials, String usernameToUnfollow);
 
-    UserResponseDto getUser(String username);
+	List<UserResponseDto> getFollowing(String username);
 
-    void follow(String username, CredentialsDto credentialsDto);
+	UserResponseDto updateUser(String username, CredentialsDto credentials, ProfileDto profileDto);
 
-    Set<UserResponseDto> getFollowers(String username);
+	UserResponseDto updateProfile(String username, UserRequestDto userRequestDto);
 
-    List<TweetResponseDto> getFeed(String username);
+	UserResponseDto deleteUser(String username, CredentialsDto credentialsDto);
 
+
+	void follow(String username, CredentialsDto credentialsDto);
+
+	List<TweetResponseDto> getFeed(String username);
 
 }

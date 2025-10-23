@@ -1,14 +1,14 @@
 package com.team_2.social_media_api.mappers;
 
-import com.team_2.social_media_api.dtos.UserRequestDto;
-import com.team_2.social_media_api.dtos.UserResponseDto;
-import com.team_2.social_media_api.entities.Hashtag;
-import com.team_2.social_media_api.entities.User;
+import java.util.List;
+import java.util.Set;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-import java.util.List;
-import java.util.Set;
+import com.team_2.social_media_api.dtos.UserRequestDto;
+import com.team_2.social_media_api.dtos.UserResponseDto;
+import com.team_2.social_media_api.entities.User;
 
 @Mapper(componentModel = "spring", uses = { CredentialsMapper.class, ProfileMapper.class})
 public interface UserMapper {

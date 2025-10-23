@@ -8,6 +8,7 @@ import com.team_2.social_media_api.exceptions.BadRequestException;
 import com.team_2.social_media_api.exceptions.NotAuthorizedException;
 import com.team_2.social_media_api.exceptions.NotFoundException;
 import com.team_2.social_media_api.mappers.TweetMapper;
+import com.team_2.social_media_api.mappers.HashtagMapper;
 import com.team_2.social_media_api.mappers.UserMapper;
 import com.team_2.social_media_api.repositories.HashtagRepository;
 import com.team_2.social_media_api.repositories.TweetRepository;
@@ -31,6 +32,7 @@ public class TweetServiceImpl implements TweetService {
     private final HashtagRepository hashtagRepository;
     private final TweetMapper tweetMapper;
     private final UserMapper userMapper;
+    private final HashtagMapper hashtagMapper;
 
     private static final Pattern MENTION_PATTERN = Pattern.compile("@(\\w+)");
     private static final Pattern HASHTAG_PATTERN = Pattern.compile("#(\\w+)");
@@ -235,4 +237,86 @@ public class TweetServiceImpl implements TweetService {
         }
         return replies;
     }
+
+	@Override
+	public ContextDto getContext(Long tweetId) {
+		return getTweetContext(tweetId);
+	}
+
+	@Override
+	public TweetResponseDto getTweet(Long id) {
+		return getTweetById(id);
+	}
+
+	@Override
+	public List<TweetResponseDto> getUserTweets(String username) {
+		User user = userRepository.findByCredentials_Username(username)
+				.orElseThrow(() -> new NotFoundException("User not found."));
+		if (user.isDeleted()) {
+			throw new BadRequestException("User is deleted or inactive.");
+		}
+		List<Tweet> tweets = tweetRepository.findAllByAuthorAndDeletedFalse(user);
+		tweets.sort(Comparator.comparing(Tweet::getPosted).reversed());
+		return tweetMapper.entitiesToDtos(tweets);
+	}
+
+	@Override
+	public List<HashtagDto> getTweetTags(Long id) {
+		Tweet tweet = getActiveById(id);
+		List<Hashtag> tags = new ArrayList<>(tweet.getHashtags());
+		tags.sort(Comparator.comparing(Hashtag::getLabel, String.CASE_INSENSITIVE_ORDER));
+		return hashtagMapper.entitiesToDtos(tags);
+	}
+
+	@Override
+	public List<TweetResponseDto> getTweetReposts(Long id) {
+		Tweet tweet = getActiveById(id);
+		List<Tweet> reposts = tweetRepository.findAllByRepostOfOrderByPostedDesc(tweet);
+		reposts.removeIf(Tweet::isDeleted);
+		return tweetMapper.entitiesToDtos(reposts);
+	}
+
+	@Override
+	public List<UserResponseDto> getTweetMentions(Long id) {
+		Tweet tweet = getActiveById(id);
+		return tweet.getMentions().stream()
+				.filter(u -> !u.isDeleted())
+				.map(userMapper::entityToDto)
+				.collect(Collectors.toList());
+	}
+
+	@Override
+	public List<TweetResponseDto> getUserFeed(String username) {
+		User user = userRepository.findByCredentials_Username(username)
+				.orElseThrow(() -> new NotFoundException("User not found."));
+		if (user.isDeleted()) {
+			throw new BadRequestException("User is deleted or inactive.");
+		}
+
+		List<Tweet> ownTweets = tweetRepository.findAllByAuthorAndDeletedFalse(user);
+		Set<User> following = new HashSet<>(user.getFollowing());
+		following.removeIf(User::isDeleted);
+		List<Tweet> followingTweets = tweetRepository.findAllByAuthorInAndDeletedFalse(following);
+
+		List<Tweet> feed = new ArrayList<>();
+		feed.addAll(ownTweets);
+		feed.addAll(followingTweets);
+		feed.sort(Comparator.comparing(Tweet::getPosted).reversed());
+		return tweetMapper.entitiesToDtos(feed);
+	}
+
+	@Override
+	public List<TweetResponseDto> getUserMentions(String username) {
+		User user = userRepository.findByCredentials_Username(username)
+				.orElseThrow(() -> new NotFoundException("User not found."));
+		if (user.isDeleted()) {
+			throw new BadRequestException("User is deleted or inactive.");
+		}
+		List<Tweet> mentions = new ArrayList<>(user.getMentions());
+		mentions.removeIf(Tweet::isDeleted);
+		mentions.sort(Comparator.comparing(Tweet::getPosted).reversed());
+		return tweetMapper.entitiesToDtos(mentions);
+	}
+
+
 }

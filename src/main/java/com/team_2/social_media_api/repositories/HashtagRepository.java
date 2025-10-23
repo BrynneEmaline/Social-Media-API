@@ -7,10 +7,10 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface HashtagRepository extends JpaRepository<Hashtag,Long> {
+public interface HashtagRepository extends JpaRepository<Hashtag, Long> {
 
-    boolean existsByLabelIgnoreCase(String label);
+	boolean existsByLabelIgnoreCase(String label);
 
-    Optional<Hashtag> findByLabelIgnoreCase(String label);
+	Optional<Hashtag> findByLabelIgnoreCase(String label);
 
 }
