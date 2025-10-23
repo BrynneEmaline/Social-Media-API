@@ -39,5 +39,4 @@ public interface TweetService {
 	List<TweetResponseDto> getReplies(Long id);
 
 	ContextDto getTweetContext(Long id);
-
 }

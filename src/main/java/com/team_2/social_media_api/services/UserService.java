@@ -24,17 +24,12 @@ public interface UserService {
 
 	UserResponseDto updateUser(String username, CredentialsDto credentials, ProfileDto profileDto);
 
-	UserResponseDto createUser(UserRequestDto userRequestDto);
-
 	UserResponseDto updateProfile(String username, UserRequestDto userRequestDto);
 
 	UserResponseDto deleteUser(String username, CredentialsDto credentialsDto);
 
-	UserResponseDto getUser(String username);
 
 	void follow(String username, CredentialsDto credentialsDto);
-
-	Set<UserResponseDto> getFollowers(String username);
 
 	List<TweetResponseDto> getFeed(String username);
 
