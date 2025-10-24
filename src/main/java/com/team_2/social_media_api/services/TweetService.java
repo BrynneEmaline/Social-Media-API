@@ -4,7 +4,7 @@ import java.util.List;
 import com.team_2.social_media_api.dtos.*;
 
 public interface TweetService {
-	TweetResponseDto createTweet(TweetRequestDto requestDtot);
+	TweetResponseDto createTweet(TweetRequestDto requestDto);
 
 	List<TweetResponseDto> getAllTweets();
 
@@ -12,13 +12,10 @@ public interface TweetService {
 
 	TweetResponseDto repostTweet(Long id, CredentialsDto credentialsDto);
 
-	ContextDto getContext(Long tweetId);
 
 	TweetResponseDto deleteTweet(Long id, CredentialsDto credentials);
 
 	void likeTweet(Long tweetId, CredentialsDto credentials);
-
-	TweetResponseDto getTweet(Long id);
 
 	List<TweetResponseDto> getUserTweets(String username);
 
@@ -28,7 +25,6 @@ public interface TweetService {
 
 	List<UserResponseDto> getTweetMentions(Long id);
 
-	List<TweetResponseDto> getUserFeed(String username);
 
 	List<TweetResponseDto> getUserMentions(String username);
 

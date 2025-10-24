@@ -54,7 +54,7 @@ public class HashtagServiceImpl implements HashtagService {
         Hashtag tag = hashtagRepository.findByLabelIgnoreCase(label)
                 .orElseGet(() -> {
                     Hashtag h = new Hashtag();
-                    h.setLabel(label.toLowerCase());
+                    h.setLabel(label);
                     return h;
                 });
         tag = hashtagRepository.saveAndFlush(tag);

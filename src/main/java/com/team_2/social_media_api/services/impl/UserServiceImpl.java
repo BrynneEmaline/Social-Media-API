@@ -28,7 +28,7 @@ public class UserServiceImpl implements UserService {
 
 
     private User getActiveByUsername(String username) {
-        User user = userRepository.findByCredentials_Username(username)
+        User user = userRepository.findByCredentials_UsernameIgnoreCase(username)
                 .orElseThrow(() -> new NotFoundException("User with that username doesn't exist."));
 
         if (user.isDeleted()) {
@@ -46,8 +46,8 @@ public class UserServiceImpl implements UserService {
 
     private void verifyCredentials(User user, CredentialsDto credentials) {
 
-        if (credentials == null) {
-            throw new NotAuthorizedException("Credentials required.");
+        if (credentials == null || credentials.getUsername() == null || credentials.getPassword() == null) {
+            throw new BadRequestException("Username and password are required.");
         }
 
         if (!Objects.equals(credentials.getUsername(), user.getCredentials().getUsername())) {
@@ -77,7 +77,7 @@ public class UserServiceImpl implements UserService {
         requireNonNull(userRequestDto.getProfile().getEmail(), "User must enter their email.");
         requireNonNull(userRequestDto.getProfile().getPhone(), "User must enter their phone number.");
 
-        Optional<User> optionalUser = userRepository.findByCredentials_Username(userRequestDto.getCredentials().getUsername());
+        Optional<User> optionalUser = userRepository.findByCredentials_UsernameIgnoreCase(userRequestDto.getCredentials().getUsername());
         User user;
         if (optionalUser.isPresent()) {
             user = optionalUser.get();
@@ -85,11 +85,7 @@ public class UserServiceImpl implements UserService {
                 throw new BadRequestException("User with this username already exists.");
             }
             user.setDeleted(false);
-            if (user.getTweets() != null) {
-                for (Tweet tweet : user.getTweets()) {
-                    tweet.setDeleted(false);
-                }
-            }
+
         } else {
             user = userMapper.dtoToEntity(userRequestDto);
         }
@@ -102,7 +98,13 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDto updateProfile(String username, UserRequestDto userRequestDto) {
+        if (userRequestDto.getCredentials() == null || userRequestDto.getCredentials().getUsername() == null) {
+            throw new BadRequestException("Username required.");
+        }
 
+        if (userRequestDto.getProfile() == null) {
+            throw new BadRequestException("Profile information is required.");
+        }
         User user = getActiveByUsername(username);
 
         verifyCredentials(user, userRequestDto.getCredentials());
@@ -220,25 +222,20 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public List<UserResponseDto> getAllUsers() {
-		return userMapper.entitiesToDtos(userRepository.findAll());
-	}
+        List<User> allUsers = userRepository.findAll();
+        List<User> activeUsers = new ArrayList<>();
 
-	@Override
-	public UserResponseDto createUser(CredentialsDto credentialsDto, ProfileDto profileDto) {
-		UserRequestDto request = new UserRequestDto();
-		request.setCredentials(credentialsDto);
-		request.setProfile(profileDto);
-		return createUser(request);
+                for (User user: allUsers) {
+                    if (!user.isDeleted()) {
+                        activeUsers.add(user);
+                    }
+                }
+		return userMapper.entitiesToDtos(activeUsers);
 	}
 
 	@Override
 	public UserResponseDto getUserByUsername(String username) {
 		return getUser(username);
-	}
-
-	@Override
-	public void followUser(CredentialsDto credentials, String usernameToFollow) {
-		follow(usernameToFollow, credentials);
 	}
 
 	@Override
@@ -269,13 +266,5 @@ public class UserServiceImpl implements UserService {
 		Set<User> activeFollowing = new HashSet<>(user.getFollowing());
 		activeFollowing.removeIf(User::isDeleted);
 		return new ArrayList<>(userMapper.entitiesToDtos(activeFollowing));
-	}
-
-	@Override
-	public UserResponseDto updateUser(String username, CredentialsDto credentials, ProfileDto profileDto) {
-		UserRequestDto request = new UserRequestDto();
-		request.setCredentials(credentials);
-		request.setProfile(profileDto);
-		return updateProfile(username, request);
 	}
 }

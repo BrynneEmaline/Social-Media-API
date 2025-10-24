@@ -6,16 +6,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -57,7 +50,12 @@ public class Tweet {
     )
     private Set<Hashtag> hashtags = new HashSet<>();
 
-    @ManyToMany(mappedBy = "likes")
+    @ManyToMany
+    @JoinTable(
+            name = "tweet_likes",
+            joinColumns = @JoinColumn(name = "tweet_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
+    )
     private Set<User> likedBy = new HashSet<>();
 
     @ManyToMany
@@ -68,7 +66,7 @@ public class Tweet {
     )
     private Set<User> mentions = new HashSet<>();
 
-    @OneToMany(mappedBy = "repostOf")
+    @OneToMany(mappedBy = "repostOf", cascade = CascadeType.ALL)
     private List<Tweet> reposts = new ArrayList<>();
 
     @OneToMany(mappedBy = "inReplyTo")

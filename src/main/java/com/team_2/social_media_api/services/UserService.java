@@ -12,24 +12,23 @@ import com.team_2.social_media_api.dtos.UserResponseDto;
 public interface UserService {
 	List<UserResponseDto> getAllUsers();
 
-	UserResponseDto createUser(CredentialsDto credentialsDto, ProfileDto profileDto);
+	UserResponseDto createUser(UserRequestDto userRequestDto);
 
 	UserResponseDto getUserByUsername(String username);
-
-	void followUser(CredentialsDto credentials, String usernameToFollow);
 
 	void unfollowUser(CredentialsDto credentials, String usernameToUnfollow);
 
 	List<UserResponseDto> getFollowing(String username);
 
-	UserResponseDto updateUser(String username, CredentialsDto credentials, ProfileDto profileDto);
-
 	UserResponseDto updateProfile(String username, UserRequestDto userRequestDto);
 
 	UserResponseDto deleteUser(String username, CredentialsDto credentialsDto);
 
+	UserResponseDto getUser(String username);
 
 	void follow(String username, CredentialsDto credentialsDto);
+
+	Set<UserResponseDto> getFollowers(String username);
 
 	List<TweetResponseDto> getFeed(String username);
 

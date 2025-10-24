@@ -50,7 +50,7 @@ public class TweetServiceImpl implements TweetService {
         if (credentials == null) {
             throw new BadRequestException("Credentials required.");
         }
-        User user = userRepository.findByCredentials_Username(credentials.getUsername())
+        User user = userRepository.findByCredentials_UsernameIgnoreCase(credentials.getUsername())
                 .orElseThrow(() -> new NotAuthorizedException("User not found."));
         if (!user.getCredentials().getPassword().equals(credentials.getPassword())) {
             throw new NotAuthorizedException("Invalid password.");
@@ -68,13 +68,14 @@ public class TweetServiceImpl implements TweetService {
         Matcher mentionMatcher = MENTION_PATTERN.matcher(content);
         while (mentionMatcher.find()) {
             String username = mentionMatcher.group(1);
-            userRepository.findByCredentials_Username(username)
+            userRepository.findByCredentials_UsernameIgnoreCase(username)
                     .ifPresent(user -> tweet.getMentions().add(user));
         }
 
         Matcher hashtagMatcher = HASHTAG_PATTERN.matcher(content);
         while (hashtagMatcher.find()) {
-            String label = hashtagMatcher.group(1).toLowerCase();
+            String label = hashtagMatcher.group(1);
+            if (label == null || label.isBlank()) continue;
 
             Hashtag hashtag = hashtagRepository.findByLabelIgnoreCase(label)
                     .orElseGet(() -> {
@@ -86,6 +87,10 @@ public class TweetServiceImpl implements TweetService {
 
             hashtag.setLastUsed(LocalDateTime.now());
             hashtagRepository.saveAndFlush(hashtag);
+
+            if (tweet.getHashtags() == null) {
+                tweet.setHashtags(new HashSet<>());
+            }
             tweet.getHashtags().add(hashtag);
         }
     }
@@ -126,8 +131,16 @@ public class TweetServiceImpl implements TweetService {
 
     @Override
     public TweetResponseDto deleteTweet(Long id, CredentialsDto credentialsDto) {
+        if (credentialsDto == null || credentialsDto.getUsername() == null || credentialsDto.getPassword() == null) {
+            throw new BadRequestException("Credentials required to delete tweet.");
+        }
+
         Tweet tweet = getActiveById(id);
         User author = tweet.getAuthor();
+
+        if (author == null || author.getCredentials() == null) {
+            throw new NotAuthorizedException("Tweet has no valid author credentials.");
+        }
 
         if (!author.getCredentials().getUsername().equals(credentialsDto.getUsername()) ||
                 !author.getCredentials().getPassword().equals(credentialsDto.getPassword())) {
@@ -239,18 +252,8 @@ public class TweetServiceImpl implements TweetService {
     }
 
 	@Override
-	public ContextDto getContext(Long tweetId) {
-		return getTweetContext(tweetId);
-	}
-
-	@Override
-	public TweetResponseDto getTweet(Long id) {
-		return getTweetById(id);
-	}
-
-	@Override
 	public List<TweetResponseDto> getUserTweets(String username) {
-		User user = userRepository.findByCredentials_Username(username)
+		User user = userRepository.findByCredentials_UsernameIgnoreCase(username)
 				.orElseThrow(() -> new NotFoundException("User not found."));
 		if (user.isDeleted()) {
 			throw new BadRequestException("User is deleted or inactive.");
@@ -263,7 +266,13 @@ public class TweetServiceImpl implements TweetService {
 	@Override
 	public List<HashtagDto> getTweetTags(Long id) {
 		Tweet tweet = getActiveById(id);
+
+        if (tweet.getHashtags() == null || tweet.getHashtags().isEmpty()) {
+            return new ArrayList<>();
+        }
+
 		List<Hashtag> tags = new ArrayList<>(tweet.getHashtags());
+
 		tags.sort(Comparator.comparing(Hashtag::getLabel, String.CASE_INSENSITIVE_ORDER));
 		return hashtagMapper.entitiesToDtos(tags);
 	}
@@ -286,28 +295,8 @@ public class TweetServiceImpl implements TweetService {
 	}
 
 	@Override
-	public List<TweetResponseDto> getUserFeed(String username) {
-		User user = userRepository.findByCredentials_Username(username)
-				.orElseThrow(() -> new NotFoundException("User not found."));
-		if (user.isDeleted()) {
-			throw new BadRequestException("User is deleted or inactive.");
-		}
-
-		List<Tweet> ownTweets = tweetRepository.findAllByAuthorAndDeletedFalse(user);
-		Set<User> following = new HashSet<>(user.getFollowing());
-		following.removeIf(User::isDeleted);
-		List<Tweet> followingTweets = tweetRepository.findAllByAuthorInAndDeletedFalse(following);
-
-		List<Tweet> feed = new ArrayList<>();
-		feed.addAll(ownTweets);
-		feed.addAll(followingTweets);
-		feed.sort(Comparator.comparing(Tweet::getPosted).reversed());
-		return tweetMapper.entitiesToDtos(feed);
-	}
-
-	@Override
 	public List<TweetResponseDto> getUserMentions(String username) {
-		User user = userRepository.findByCredentials_Username(username)
+		User user = userRepository.findByCredentials_UsernameIgnoreCase(username)
 				.orElseThrow(() -> new NotFoundException("User not found."));
 		if (user.isDeleted()) {
 			throw new BadRequestException("User is deleted or inactive.");
@@ -317,6 +306,4 @@ public class TweetServiceImpl implements TweetService {
 		mentions.sort(Comparator.comparing(Tweet::getPosted).reversed());
 		return tweetMapper.entitiesToDtos(mentions);
 	}
-
-
 }

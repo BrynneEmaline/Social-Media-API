@@ -58,9 +58,9 @@ public class UserController {
 	}
 
 	@PatchMapping("/@{username}")
-	public UserResponseDto updateUser(@PathVariable("username") String username,
+	public UserResponseDto updateProfile(@PathVariable("username") String username,
 			@RequestBody UserRequestDto userRequestDto) {
-		return userService.updateUser(username, userRequestDto.getCredentials(), userRequestDto.getProfile());
+		return userService.updateProfile(username, userRequestDto);
 	}
 
 	@GetMapping("/@{username}/following")
