@@ -1,10 +1,13 @@
 package com.team_2.social_media_api.dtos;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Data
+
 @NoArgsConstructor
+@AllArgsConstructor
+@Data
 public class ErrorDto {
     private String message;
 }

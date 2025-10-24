@@ -1,34 +1,59 @@
 package com.team_2.social_media_api.controllers.advice;
 
+import com.team_2.social_media_api.dtos.ErrorDto;
 import com.team_2.social_media_api.exceptions.BadRequestException;
 import com.team_2.social_media_api.exceptions.NotAuthorizedException;
 import com.team_2.social_media_api.exceptions.NotFoundException;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-@RestControllerAdvice(basePackages = "com.team_2.social_media_api")
+import jakarta.servlet.http.HttpServletRequest;
+
+import org.springframework.beans.TypeMismatchException;
+import org.springframework.core.convert.ConversionFailedException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+@ControllerAdvice(basePackages = {"com.team_2.social_media_api.controllers"})
+@ResponseBody
 public class GlobalExceptionHandler {
 
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<String> handleBadRequest(BadRequestException ex) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    public ErrorDto handleBadRequest(HttpServletRequest request, BadRequestException ex) {
+        return new ErrorDto(ex.getMessage());
     }
 
-    @ExceptionHandler(NotAuthorizedException.class)
-    public ResponseEntity<String> handleUnauthorized(NotAuthorizedException ex) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ex.getMessage());
-    }
-
+    @ResponseStatus(HttpStatus.NOT_FOUND)
     @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<String> handleNotFound(NotFoundException ex) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+    public ErrorDto handleNotFound(HttpServletRequest request, NotFoundException ex) {
+        return new ErrorDto(ex.getMessage());
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<String> handleGeneric(Exception ex) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("An unexpected error occurred: " + ex.getMessage());
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    @ExceptionHandler(NotAuthorizedException.class)
+    public ErrorDto handleUnauthorized(HttpServletRequest request, NotAuthorizedException ex) {
+        return new ErrorDto(ex.getMessage());
+    }
+
+    // Map common framework binding/conversion and body parse issues to 400
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler({
+            MethodArgumentTypeMismatchException.class,
+            TypeMismatchException.class,
+            ConversionFailedException.class,
+            NumberFormatException.class
+    })
+    public ErrorDto handleTypeMismatch(HttpServletRequest request, Exception ex) {
+        return new ErrorDto("Invalid request parameter: " + ex.getMessage());
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ErrorDto handleUnreadableBody(HttpServletRequest request, HttpMessageNotReadableException ex) {
+        return new ErrorDto("Malformed request body: " + ex.getMostSpecificCause().getMessage());
     }
 }
